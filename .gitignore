@@ -1,0 +1,16 @@
+node_modules/
+dist/
+build/
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# Local editor settings
+.idea/
+.vscode/
+
+# Blockbench/local generated files
+*.bbmodel.bak
+blockbench-undo-backups/
