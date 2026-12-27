@@ -7,12 +7,7 @@ This is the easiest workflow if you are not familiar with Git commands.
 1. Install GitHub Desktop from https://desktop.github.com/.
 2. Sign in with your GitHub account.
 3. Choose `File > Add local repository`.
-4. Select this folder:
-
-   ```text
-   C:\Users\Administrator\Documents\Codex\2026-05-06\files-mentioned-by-the-user-mcmo\blockbench-mcmo-tools
-   ```
-
+4. Select your local `blockbench-mcmo-tools` directory.
 5. If GitHub Desktop says it is not a Git repository, click `create a repository`.
 6. Write a short summary such as `Initial release`.
 7. Click `Commit to main`.

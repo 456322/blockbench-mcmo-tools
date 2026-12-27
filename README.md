@@ -9,28 +9,15 @@ This repository focuses on two practical problems:
 
 ## What Is Included
 
-### Multi Cube Mesh Optimizer
+### Multi Cube Mesh Optimizer · 2.0-Preview
 
-Path: `plugins/multi_cube_mesh_optimizer/`
+[Download the plugin](https://raw.githubusercontent.com/456322/blockbench-mcmo-tools/main/plugins/multi_cube_mesh_optimizer/multi_cube_mesh_optimizer.js) · [Installation and compatibility](plugins/multi_cube_mesh_optimizer/README.md) · [Standalone project](https://github.com/456322/multi-cube-mesh-optimizer)
 
-Optimizes preview performance for models with many cubes by merging visible Cube meshes into chunked Three.js meshes. When editing is needed, the plugin restores the relevant real Cube objects, then rebuilds only the affected chunks after the edit.
+MCMO caches vertex and index buffers for large Cube models. It batches compatible draws, skips offscreen regions and keeps the original Blockbench objects available to editing tools. The preview also speeds up selection, duplication, transforms, the outliner, UV editing and the animation timeline.
 
-Main features:
+Load `plugins/multi_cube_mesh_optimizer/multi_cube_mesh_optimizer.js` in Blockbench and enable the optimizer for the current project under **Tools**. The standalone repository provides the same plugin. Install one copy.
 
-- Group/chunk based mesh merging for faster preview.
-- Async picking and lightweight hover logic for large scenes.
-- Navigation LOD and interaction throttling while moving the camera.
-- Direct edit restore flow for selected cubes or groups.
-- Fast transform preview helpers for smoother move, rotate, and scale operations.
-- Compatibility paths for paint mode, vertex snap, knife tools, animation mode, and UV selection.
-
-Use the ready-to-install file:
-
-```text
-plugins/multi_cube_mesh_optimizer/multi_cube_mesh_optimizer.js
-```
-
-The source is split under `mcmo_src/`. To rebuild the install file:
+To rebuild the plugin from `mcmo_src/vbo/`, run the following command from this repository's root.
 
 ```bash
 node plugins/multi_cube_mesh_optimizer/mcmo_build.mjs
@@ -126,4 +113,4 @@ The code is experimental and should be tested on backup copies of important mode
 
 这是一组面向 Blockbench / Minecraft Bedrock 高复杂模型制作的插件工具链。它的目标是提升大量 Cube 模型的预览、选择、移动、绘制和编辑性能，并自动化补角、UV 拆分、贴图合并、撤销备份等重复工作流。
 
-核心插件 `Multi Cube Mesh Optimizer` 会把多 Cube 模型按组或 Chunk 合并为 Three.js Mesh 进行快速预览，在需要编辑时自动恢复对应真实 Cube，并在编辑完成后局部重建。其他插件提供隐藏对象 Ghost 预览、三点补角、可视化撤销备份、UV 拆分导出和贴图 Atlas 合并等能力。
+[MCMO 2.0-Preview](plugins/multi_cube_mesh_optimizer/README.md) 使用 VBO 缓存和合批绘制，保留 Blockbench 原生对象。加载插件后，在工具菜单选择“优化多 Cube 模型与动画”。本仓库还提供隐藏对象预览、三点补角、可视化撤销备份、UV 拆分导出和贴图合并工具。
