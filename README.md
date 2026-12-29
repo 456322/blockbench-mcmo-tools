@@ -9,11 +9,11 @@ This repository focuses on two practical problems:
 
 ## What Is Included
 
-### Multi Cube Mesh Optimizer · 2.0-Preview
+### Multi Cube Mesh Optimizer · 2.1
 
 [Download the plugin](https://raw.githubusercontent.com/456322/blockbench-mcmo-tools/main/plugins/multi_cube_mesh_optimizer/multi_cube_mesh_optimizer.js) · [Installation and compatibility](plugins/multi_cube_mesh_optimizer/README.md) · [Standalone project](https://github.com/456322/multi-cube-mesh-optimizer)
 
-MCMO caches vertex and index buffers for large Cube models. It batches compatible draws, skips offscreen regions and keeps the original Blockbench objects available to editing tools. The preview also speeds up selection, duplication, transforms, the outliner, UV editing and the animation timeline.
+MCMO 2.1 caches vertex and index buffers for large Cube models while keeping native Blockbench objects available to editing tools. During a 3D paint stroke, only the Cube under the brush temporarily uses native rendering. Painting-mode UV overlays batch compatible unselected Cube wireframes into a Canvas while selected faces and unsupported elements stay on the native Vue path. MCMO also speeds up selection, duplication, transforms, the outliner, UV editing and the animation timeline.
 
 Load `plugins/multi_cube_mesh_optimizer/multi_cube_mesh_optimizer.js` in Blockbench and enable the optimizer for the current project under **Tools**. The standalone repository provides the same plugin. Install one copy.
 
@@ -125,4 +125,4 @@ The code is experimental and should be tested on backup copies of important mode
 
 这是一组面向 Blockbench / Minecraft Bedrock 高复杂模型制作的插件工具链。它的目标是提升大量 Cube 模型的预览、选择、移动、绘制和编辑性能，并自动化补角、UV 拆分、贴图合并、撤销备份等重复工作流。
 
-[MCMO 2.0-Preview](plugins/multi_cube_mesh_optimizer/README.md) 使用 VBO 缓存和合批绘制，保留 Blockbench 原生对象。加载插件后，在工具菜单选择“优化多 Cube 模型与动画”。本仓库还提供隐藏对象预览、三点补角、可视化撤销备份、UV 拆分导出和贴图合并工具。
+[MCMO 2.1](plugins/multi_cube_mesh_optimizer/README.md) 使用 VBO 缓存和合批绘制，保留 Blockbench 原生对象。绘画时只恢复正在落笔的 Cube，绘画模式的 UV 覆盖线框批量绘制。加载插件后，在工具菜单选择“优化多 Cube 模型与动画”。本仓库还提供隐藏对象预览、三点补角、可视化撤销备份、UV 拆分导出和贴图合并工具。
