@@ -23,6 +23,14 @@ To rebuild the plugin from `mcmo_src/vbo/`, run the following command from this 
 node plugins/multi_cube_mesh_optimizer/mcmo_build.mjs
 ```
 
+### Model Load Optimizer · 1.0.0
+
+[Download the plugin](https://raw.githubusercontent.com/456322/blockbench-mcmo-tools/main/plugins/model_load_optimizer/model_load_optimizer.js) · [Installation and details](plugins/model_load_optimizer/README.md)
+
+This standalone plugin reduces fixed costs in large `.bbmodel`, Java block model, and single-geometry Bedrock loads. It reuses safe initialization data, batches compatible Outliner work, and schedules heavy UV and thumbnail updates after the first model frame. It keeps Blockbench's native model objects, renderer, editing tools, selection, and load events. MCMO is not required.
+
+Load `plugins/model_load_optimizer/model_load_optimizer.js` from **File → Plugins → Load Plugin from File**. The plugin targets Blockbench 4.12.0 and later, and skips unsupported or small models automatically.
+
 ### Hidden Ghost Preview
 
 Path: `plugins/hidden_ghost_preview/hidden_ghost_preview.js`
@@ -80,6 +88,7 @@ Recommended install files:
 
 ```text
 plugins/multi_cube_mesh_optimizer/multi_cube_mesh_optimizer.js
+plugins/model_load_optimizer/model_load_optimizer.js
 plugins/hidden_ghost_preview/hidden_ghost_preview.js
 plugins/bedrock_corner_fill/bedrock_corner_fill.js
 plugins/visual_undo_backup_manager/visual_undo_backup_manager.js
@@ -96,6 +105,9 @@ blockbench-mcmo-tools/
       mcmo_src/
       mcmo_build.mjs
       multi_cube_mesh_optimizer.js
+    model_load_optimizer/
+      model_load_optimizer.js
+      README.md
     hidden_ghost_preview/
     bedrock_corner_fill/
     visual_undo_backup_manager/
